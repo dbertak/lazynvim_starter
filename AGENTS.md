@@ -37,6 +37,7 @@ Therefore:
 | `lua/config/keymaps.lua` | Custom keymaps |
 | `lua/config/autocmds.lua` | Custom autocmds |
 | `lua/plugins/*.lua` | Plugin specs, auto-imported by lazy.nvim |
+| `lua/plugins/colorscheme.lua` | Catppuccin Mocha theme override |
 | `lua/plugins/example.lua` | Reference only; returns `{}` early |
 | `stylua.toml` | Lua formatting rules |
 | `.neoconf.json` | Lua LSP configuration |
@@ -110,6 +111,14 @@ The active plugin is `sudo-tee/opencode.nvim` in `lua/plugins/opencode.lua`.
 - Markdown support comes from LazyVim's `lazyvim.plugins.extras.lang.markdown` extra, imported in `lua/plugins/markdown.lua`.
 - The extra provides `render-markdown.nvim` (`<leader>um` toggle), `markdown-preview.nvim` (`<leader>cp`), marksman, markdownlint, and `markdown-toc`.
 - Do not add a separate `MeanderingProgrammer/render-markdown.nvim` spec; the extra already configures it. The commented `opencode_output` dependency in `lua/plugins/opencode.lua` is intentional — leave it unless the user asks to render chat output.
+
+## Colorscheme
+
+- The active theme is **Catppuccin Mocha**, configured in `lua/plugins/colorscheme.lua`.
+- The spec overrides LazyVim's `opts.colorscheme` with `"catppuccin"` and sets `flavour = "mocha"` on `catppuccin/nvim`.
+- Keep `name = "catppuccin"` on that spec so it merges with LazyVim's built-in Catppuccin spec instead of registering a duplicate plugin.
+- Do not set the theme in `lua/config/options.lua`; LazyVim loads it from its own options.
+- After a theme change, sync the file to `~/.config/nvim/lua/plugins/colorscheme.lua` and verify with `nvim --headless '+lua print(vim.g.colors_name)' +qa` (expect `catppuccin`). Mocha's `Normal` background is `#1e1e2e`.
 
 ## tmux
 
