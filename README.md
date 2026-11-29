@@ -5,7 +5,7 @@ See [AGENTS.md](AGENTS.md) for agent guidance and maintenance rules.
 
 ## Customizations
 
-- **Colorscheme:** [Catppuccin](https://github.com/catppuccin/nvim) Mocha in `lua/plugins/colorscheme.lua`, replacing LazyVim's default Tokyo Night.
+- **Colorscheme:** [Everforest](https://github.com/neanias/everforest-nvim) with the dark/hard palette in `lua/plugins/colorscheme.lua`, replacing LazyVim's default Tokyo Night.
 - **Markdown:** LazyVim's `lazyvim.plugins.extras.lang.markdown` extra in `lua/plugins/markdown.lua` — in-buffer rendering, browser preview, marksman, markdownlint, and `markdown-toc`.
 - **OpenCode:** `sudo-tee/opencode.nvim` in `lua/plugins/opencode.lua`, loaded at startup with wrapped prompt input and default `<leader>o` mappings.
 - **Snacks:** `folke/snacks.nvim` in `lua/plugins/snacks.lua`, with the file explorer configured to show hidden files.

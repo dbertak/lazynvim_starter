@@ -37,7 +37,7 @@ Therefore:
 | `lua/config/keymaps.lua` | Custom keymaps |
 | `lua/config/autocmds.lua` | Custom autocmds |
 | `lua/plugins/*.lua` | Plugin specs, auto-imported by lazy.nvim |
-| `lua/plugins/colorscheme.lua` | Catppuccin Mocha theme override |
+| `lua/plugins/colorscheme.lua` | Everforest (dark, hard) theme override |
 | `lua/plugins/example.lua` | Reference only; returns `{}` early |
 | `stylua.toml` | Lua formatting rules |
 | `.neoconf.json` | Lua LSP configuration |
@@ -114,11 +114,12 @@ The active plugin is `sudo-tee/opencode.nvim` in `lua/plugins/opencode.lua`.
 
 ## Colorscheme
 
-- The active theme is **Catppuccin Mocha**, configured in `lua/plugins/colorscheme.lua`.
-- The spec overrides LazyVim's `opts.colorscheme` with `"catppuccin"` and sets `flavour = "mocha"` on `catppuccin/nvim`.
-- Keep `name = "catppuccin"` on that spec so it merges with LazyVim's built-in Catppuccin spec instead of registering a duplicate plugin.
+- The active theme is **Everforest (dark, hard)**, configured in `lua/plugins/colorscheme.lua`.
+- The spec overrides LazyVim's `opts.colorscheme` with `"everforest"`, sets `background = "hard"` on `neanias/everforest-nvim`, and sets `vim.o.background = "dark"` in `init` to pick the dark palette.
+- `main = "everforest"` is required: the repo is named `everforest-nvim` but its Lua module is `everforest`, so lazy.nvim would otherwise fail to auto-run `setup()` from `opts`.
+- Keep the plugin `lazy = false` with `priority = 1000` so it is configured before LazyVim applies the colorscheme.
 - Do not set the theme in `lua/config/options.lua`; LazyVim loads it from its own options.
-- After a theme change, sync the file to `~/.config/nvim/lua/plugins/colorscheme.lua` and verify with `nvim --headless '+lua print(vim.g.colors_name)' +qa` (expect `catppuccin`). Mocha's `Normal` background is `#1e1e2e`.
+- After a theme change, sync the file to `~/.config/nvim/lua/plugins/colorscheme.lua` and verify with `nvim --headless '+lua print(vim.g.colors_name)' +qa` (expect `everforest`). Dark hard's `Normal` background is `#272e33`.
 
 ## tmux
 
